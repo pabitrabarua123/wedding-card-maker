@@ -1,35 +1,33 @@
-import nodemailer from 'nodemailer';
+import nodemailer from "nodemailer"
 
 // Create transporter using SMTP (using Brevo SMTP)
 const createTransporter = () => {
   return nodemailer.createTransport({
-            host: process.env.BREVO_SMTP_HOST!,
-            port: 587,
-            secure: false, // Must be false for 587
-            auth: {
-              user: process.env.BREVO_SMTP_USER!,
-              pass: process.env.BREVO_SMTP_PASS!,
-            },
-            // optional: ignore TLS errors in dev
-            tls: process.env.NODE_ENV === "development" ? { rejectUnauthorized: false } : undefined,
-          });
-};
+    host: process.env.BREVO_SMTP_HOST!,
+    port: 587,
+    secure: false, // Must be false for 587
+    auth: {
+      user: process.env.BREVO_SMTP_USER!,
+      pass: process.env.BREVO_SMTP_PASS!,
+    },
+  })
+}
 
 interface EmailData {
-  identifier: string;
-  url: string;
+  identifier: string
+  url: string
 }
 
 export const sendEmailCustomer = async (data: EmailData) => {
-  const transporter = createTransporter();
-  
-  const { identifier, url } = data;
+  const transporter = createTransporter()
 
-const mailOptions = {
-  from: process.env.EMAIL_FROM!,
-  to: identifier,
-  subject: `Sign in to Wedify`,
-html: `
+  const { identifier, url } = data
+
+  const mailOptions = {
+    from: process.env.EMAIL_FROM!,
+    to: identifier,
+    subject: `Sign in to Wedify`,
+    html: `
   <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
     
     <!-- Header -->
@@ -62,20 +60,19 @@ html: `
         <strong style="color: #374151;">Wedify</strong>
       </p>
       <p style="color: #9ca3af; font-size: 12px; margin: 10px 0 0 0;">
-        This email was sent to ${identifier}. For support, contact us anytime.
+        This email was sent to your sign-in address. For support, contact us anytime.
       </p>
     </div>
   </div>
 `,
-
-};
+  }
 
   try {
-    const info = await transporter.sendMail(mailOptions);
-    console.log('Ownership approval email sent:', info.messageId);
-    return { success: true, messageId: info.messageId };
+    const info = await transporter.sendMail(mailOptions)
+    console.log("Ownership approval email sent:", info.messageId)
+    return { success: true, messageId: info.messageId }
   } catch (error) {
-    console.error('Error sending ownership approval email:', error);
-    throw error;
+    console.error("Error sending ownership approval email:", error)
+    throw error
   }
-};
+}

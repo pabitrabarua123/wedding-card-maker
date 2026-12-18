@@ -1,32 +1,26 @@
-"use client";
+"use client"
 
-import { signIn } from "next-auth/react";
-import { useState } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { signIn } from "next-auth/react"
+import { useState } from "react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft } from "lucide-react"
 
-export default function SignInForm({
-  referrer_template,
-}: {
-  referrer_template?: string;
-}) {
-  const [email, setEmail] = useState<string>("");
-  const [submit_form, setSubmitForm] = useState(false);
+export default function SignInForm({ callbackUrl }: { callbackUrl: string }) {
+  const [email, setEmail] = useState<string>("")
+  const [submit_form, setSubmitForm] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitForm(true);
+    e.preventDefault()
+    setSubmitForm(true)
 
-    let callbackUrl = referrer_template
-      ? `/editor?template=${referrer_template}`
-      : "/templates";
-
-    await signIn("email", {
-      email,
-      callbackUrl,
-    });
-  };
+    try {
+      await signIn("email", { email, callbackUrl })
+    } catch {
+      setSubmitForm(false)
+      alert("Could not send a sign-in link. Please try again.")
+    }
+  }
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#8B4513] via-[#A0522D] to-[#D4A574]">
@@ -48,15 +42,15 @@ export default function SignInForm({
           <div className="flex h-screen items-center justify-center">
             <div className="bg-white rounded-2xl shadow-xl p-8 max-w-sm w-full mx-4">
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h1 className="text-xl font-bold">
-                  Sign in to your account
-                </h1>
+                <h1 className="text-xl font-bold">Sign in to your account</h1>
 
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                   Your Email
                 </label>
 
                 <input
+                  id="email"
+                  autoComplete="email"
                   type="email"
                   required
                   placeholder="youremail@example.com"
@@ -68,15 +62,11 @@ export default function SignInForm({
                 <button
                   className="text-white px-4 py-2.5 cursor-pointer w-full bg-gradient-to-r from-[#8B4513] to-[#D4A574] hover:from-[#7A3A0F] hover:to-[#C4956A] rounded-md"
                   type="submit"
+                  disabled={submit_form}
                 >
                   {submit_form ? (
                     <span className="flex items-center justify-center gap-[7px]">
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 50 50"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
+                      <svg width="20" height="20" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
                         <circle
                           cx="25"
                           cy="25"
@@ -106,15 +96,12 @@ export default function SignInForm({
               </form>
 
               <p className="text-[13px] font-medium mt-4 text-gray-800">
-                Don't have an account?{" "}
-                <Link href={`/auth/signup`} className="text-[#795548]">
-                  Sign up
-                </Link>
+                New to Wedify? Your first sign-in link creates your account.
               </p>
             </div>
           </div>
         </div>
       </section>
     </main>
-  );
+  )
 }

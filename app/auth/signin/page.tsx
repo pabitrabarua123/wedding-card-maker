@@ -1,9 +1,14 @@
-import SignInForm from "@/components/auth/SignInForm";
-
-export default function SignInPage({
+import SignInForm from "@/components/auth/SignInForm"
+export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: { referrer_template?: string };
+  searchParams: Promise<{ referrer_template?: string; returnTo?: string }>
 }) {
-  return <SignInForm referrer_template={searchParams.referrer_template} />;
+  const { referrer_template, returnTo } = await searchParams
+  const next = referrer_template
+    ? "/editor?template=" + encodeURIComponent(referrer_template)
+    : ["/dashboard", "/pricing", "/admin"].includes(returnTo || "")
+      ? returnTo
+      : "/dashboard"
+  return <SignInForm callbackUrl={next!} />
 }

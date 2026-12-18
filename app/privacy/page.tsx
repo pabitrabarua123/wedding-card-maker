@@ -21,17 +21,18 @@ export default function PrivacyPage() {
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-12">
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">Privacy Policy</h1>
-          <p className="text-gray-600 mb-8">Last updated: December 16, 2025</p>
+          <p className="text-gray-600 mb-8">Last updated: December 18, 2026</p>
 
           <div className="prose prose-lg max-w-none">
             <h2 className="text-2xl font-serif font-bold mt-8 mb-4">1. Information We Collect</h2>
             <p className="text-gray-700 mb-4">We collect information that you provide directly to us, including:</p>
             <ul className="list-disc list-inside text-gray-700 mb-4 space-y-2">
               <li>Name and email address when you create an account</li>
-              <li>Payment information when you make a purchase</li>
-              <li>Design preferences and template customizations</li>
+              <li>Order details, payment references and status from Stripe</li>
+              <li>Design preferences, draft invitations and uploaded photos</li>
+              <li>Guest names, contact details, event assignments, RSVP replies, party sizes and meal preferences</li>
               <li>Communications you send to us</li>
-              <li>Usage data and analytics information</li>
+              <li>Invitation view counts, including views of personal links</li>
             </ul>
 
             <h2 className="text-2xl font-serif font-bold mt-8 mb-4">2. How We Use Your Information</h2>
@@ -48,7 +49,7 @@ export default function PrivacyPage() {
 
             <h2 className="text-2xl font-serif font-bold mt-8 mb-4">3. Information Sharing</h2>
             <p className="text-gray-700 mb-4">
-              We do not sell or rent your personal information to third parties. We may share your information in the
+              Anyone with a published website link can view its shared pages and gallery. Personal links also show the guest’s name and assigned events and allow updates to their RSVP. Hosts can see replies and view counts. We do not sell or rent your personal information to third parties. We may share your information in the
               following circumstances:
             </p>
             <ul className="list-disc list-inside text-gray-700 mb-4 space-y-2">

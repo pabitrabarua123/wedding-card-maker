@@ -1,21 +1,19 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Cormorant_Garamond, Inter } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import Providers from "./providers"
 
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-serif",
-})
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-})
+import "@fontsource-variable/cormorant-garamond"
+import "@fontsource-variable/inter"
+import "@fontsource/great-vibes/400.css"
+import "@fontsource/noto-sans-devanagari/400.css"
+import "@fontsource/noto-sans-bengali/400.css"
+import "@fontsource/noto-sans-oriya/400.css"
+import "@fontsource/noto-sans-telugu/400.css"
+import "@fontsource/noto-sans-tamil/400.css"
+import "@fontsource/noto-sans-gujarati/400.css"
+import "@fontsource/noto-nastaliq-urdu/400.css"
+import "./studio.css"
 
 export const metadata: Metadata = {
   title: "Wedify - Wedding Invitation Card Maker",
@@ -35,11 +33,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${cormorant.variable} font-sans antialiased`}>
-        <Providers>
-          {children}
-          <Analytics />
-        </Providers>
+      <body className="antialiased">
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

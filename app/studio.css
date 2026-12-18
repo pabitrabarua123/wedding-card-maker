@@ -1,0 +1,565 @@
+.studio {
+  --wine: #752e40;
+  --ink: #38282b;
+  --dust: #785e60;
+  --paper: #fffdf9;
+  --line: #e6d9d2;
+  min-height: 100dvh;
+  background: #fbf7f2;
+  color: var(--ink);
+  font:
+    14px/1.55 "Inter Variable",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.studio :is(h1, h2, h3, .wordmark),
+.wedding strong {
+  font-family: "Cormorant Garamond Variable", Georgia, serif;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.026em;
+  color: var(--wine);
+}
+.studio h1 {
+  font-size: clamp(40px, 5vw, 70px);
+}
+.studio h2 {
+  font-size: 32px;
+}
+.studio h3 {
+  font-size: 24px;
+}
+.studio p,
+.studio small,
+.toolbar span {
+  color: var(--dust);
+}
+.studio p:empty {
+  display: none;
+}
+.studio a,
+.studio summary {
+  color: var(--wine);
+  font-weight: 550;
+  cursor: pointer;
+}
+.studio a:hover,
+.studio summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.studio :is(button, .btn, .primary, .file) {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--wine);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.studio :is(button, .btn, .file):hover {
+  background: #f5eae3;
+  text-decoration: none;
+}
+.studio :is(.primary, .active) {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: white;
+}
+.studio :is(.primary, .active):hover {
+  background: #50202c;
+  text-decoration: none;
+}
+.studio button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+.studio label {
+  font-size: 13px;
+  font-weight: 550;
+  display: block;
+}
+.studio :is(input, textarea, select) {
+  font: inherit;
+  display: block;
+  border: 1px solid #dbccc6;
+  border-radius: 8px;
+  padding: 10px 11px;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  accent-color: var(--wine);
+  color: var(--ink);
+  font-weight: 420;
+}
+.studio label :is(input, textarea, select) {
+  margin-top: 5px;
+}
+.studio input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  vertical-align: middle;
+  margin: 0 6px 0 0;
+}
+.studio input[type="range"] {
+  padding: 0;
+  border: 0;
+}
+.studio input[type="color"] {
+  width: 52px;
+  height: 42px;
+  padding: 4px;
+  cursor: pointer;
+}
+.studio :focus-visible {
+  outline: 2px solid #b3793a;
+  outline-offset: 3px;
+}
+.studio .file {
+  position: relative;
+  overflow: hidden;
+}
+.studio .file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.studio .file:focus-within {
+  outline: 2px solid #b3793a;
+}
+.studio .row,
+.studio .bar,
+.studio nav,
+.studio nav a,
+.studio .wordmark,
+.studio .toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studio .spread,
+.studio .bar {
+  justify-content: space-between;
+}
+.studio .bar {
+  padding: 15px clamp(16px, 4vw, 72px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.studio nav {
+  gap: clamp(10px, 3vw, 30px);
+}
+.studio nav a {
+  gap: 3px;
+  font-size: 13px;
+}
+.studio .wordmark {
+  font-size: 30px;
+  gap: 6px;
+}
+.studio .wordmark svg {
+  color: #b57a30;
+}
+.studio .wrap {
+  max-width: 1250px;
+  margin: auto;
+  padding: clamp(30px, 5vw, 80px) clamp(18px, 4vw, 60px) 100px;
+}
+.studio .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.studio .eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  color: #99603a;
+}
+.studio .panel,
+.studio .metrics > div {
+  padding: clamp(16px, 2vw, 26px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+  box-shadow: 0 4px 12px #5b373206;
+}
+.studio .metrics,
+.studio .plans,
+.studio .gridCards,
+.studio .split {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+.studio .plans {
+  align-items: stretch;
+}
+.studio .plans .primary,
+.studio .plans .btn {
+  margin-top: auto;
+}
+.studio .gridCards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 292px), 1fr));
+}
+.studio .split {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.studio .metrics b,
+.studio .plans strong {
+  font-size: 32px;
+  color: var(--wine);
+  display: block;
+  letter-spacing: -0.04em;
+}
+.studio :is(.tag, .notice) {
+  padding: 6px 11px;
+  border-radius: 9px;
+  color: var(--wine);
+  background: #f4e6df;
+  font-size: 12px;
+  font-weight: 550;
+}
+.studio .gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+  gap: 36px 24px;
+  margin-top: 24px;
+}
+.gallery section {
+  position: relative;
+}
+.gallery .artboard {
+  background: #efe6da;
+  border-radius: 12px;
+  box-shadow: 0 8px 21px #68362019;
+  transition: transform 0.2s;
+}
+.gallery a:hover .artboard {
+  transform: translateY(-4px);
+}
+.gallery h3 {
+  margin: 16px 0 4px;
+}
+.gallery .heart {
+  position: absolute;
+  right: 9px;
+  top: 10px;
+  border-radius: 50%;
+  padding: 10px;
+}
+.studio .tabs button {
+  border-radius: 50px;
+}
+.studio .toolbar {
+  padding: 11px clamp(14px, 4vw, 72px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  gap: 7px;
+}
+.studio .toolbar .titleInput {
+  font-weight: 600;
+  font-size: 16px;
+  background: transparent;
+  border-color: transparent;
+  flex: 1 1 170px;
+}
+.studio .toolbar .titleInput:hover {
+  border-color: var(--line);
+}
+.studio .toolbar span {
+  max-width: 275px;
+  font-size: 12px;
+}
+.studio .short {
+  width: auto;
+  max-width: 100%;
+}
+.studio .grow {
+  flex: 1;
+  min-width: 90px;
+}
+.studio .workspace {
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  grid-template-areas: "tools card";
+  height: calc(100dvh - 141px);
+  min-height: 550px;
+}
+.studio .tools {
+  grid-area: tools;
+  background: var(--paper);
+  padding: 20px 22px 55px;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+.studio .tools > * {
+  flex-shrink: 0;
+}
+.studio .tools .panel {
+  padding: 15px;
+  gap: 11px;
+  background: #fcf8f4;
+}
+.studio .tools .row {
+  gap: 6px;
+}
+.studio .tools :is(button, .file) {
+  padding: 9px 11px;
+}
+.studio .tools .tabs button {
+  flex: 1;
+}
+.studio .stage {
+  grid-area: card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  overflow: auto;
+  background-color: #eee7df;
+  background-image: radial-gradient(#bfae9b65 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+}
+.studio .sheet {
+  width: min(100%, 600px, max(300px, calc(75dvh - 192px)));
+  box-shadow: 0 16px 40px #58332329;
+  flex: none;
+}
+.studio .artboard {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+.artboard .loading-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f7eee5;
+  color: #805e53;
+  font-size: 13px;
+}
+.artboard canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.artboard .notice {
+  position: absolute;
+  inset: 30% 10% auto;
+}
+.studio .artboard .handle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  border: none;
+  padding: 0;
+  border-radius: 2px;
+  background: transparent;
+}
+.studio .handle:is(.chosen, :hover, :focus-visible) {
+  outline: 1.5px dashed #bd5e49;
+  box-shadow: 0 0 0 2px #fff8;
+}
+.studio .handle:active {
+  cursor: grabbing;
+}
+.studio .pages {
+  justify-content: center;
+  gap: 5px;
+}
+.studio .pages button {
+  padding: 7px 10px;
+}
+.studio .share {
+  padding: 14px;
+  background: #faf1eb;
+  border-radius: 12px;
+  align-items: start;
+}
+.studio details > * {
+  margin-top: 10px;
+}
+.wedding {
+  background: radial-gradient(ellipse at top, #f8e6dc, transparent 900px), #fffaf4;
+  text-align: center;
+  padding: 50px 16px 120px;
+}
+.wedding article,
+.studio .envelope {
+  max-width: 680px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+.wedding article > svg {
+  color: #a97545;
+}
+.wedding h2 {
+  font-size: 46px;
+  margin-top: 25px;
+}
+.wedding h3 {
+  font-size: 32px;
+}
+.wedding article > p {
+  white-space: pre-line;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.wedding .panel {
+  width: 100%;
+  max-width: 540px;
+  padding: 28px;
+}
+.wedding .panel .row {
+  justify-content: center;
+}
+.wedding form {
+  text-align: left;
+}
+.wedding .count {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--wine);
+  font-variant-numeric: tabular-nums;
+}
+.wedding .count small {
+  display: block;
+  font-size: 14px;
+}
+.wedding .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.wedding .photos img {
+  border-radius: 10px;
+  object-fit: cover;
+  width: min(300px, 43vw);
+}
+.studio.wedding .sheet {
+  width: min(100%, 480px);
+  margin: 15px 0;
+}
+.studio .envelope {
+  margin: 10vh auto 0;
+  width: min(92%, 470px);
+  border: 1px solid #c9a579;
+  outline: 1px solid #c9a579;
+  outline-offset: -12px;
+  box-shadow: 0 20px 56px #73363421;
+  min-height: 50vh;
+}
+.wedding .envelope strong {
+  font-size: clamp(42px, 6vw, 64px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .unfold {
+    transform-origin: top;
+    animation: unfold 1s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: perspective(1100px) rotateX(-24deg) translateY(60px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 950px) {
+  .studio .metrics,
+  .studio .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio .workspace {
+    grid-template-columns: 325px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .studio .split {
+    grid-template-columns: 1fr;
+  }
+  .studio .workspace {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .studio .stage {
+    padding: 13px;
+    gap: 12px;
+  }
+  .studio .sheet {
+    width: min(100%, 35dvh);
+  }
+  .studio .tools {
+    overflow: visible;
+    min-height: 60vh;
+  }
+  .studio .toolbar {
+    padding: 8px 12px;
+  }
+  .studio .toolbar span {
+    flex-basis: 30%;
+    max-width: none;
+  }
+  .studio .toolbar .titleInput {
+    flex-basis: 62%;
+  }
+  .studio .toolbar :is(button, .primary, select) {
+    padding: 8px;
+  }
+  .studio .bar {
+    padding: 12px;
+  }
+  .studio .wordmark {
+    font-size: 23px;
+  }
+  .studio nav a {
+    font-size: 12px;
+  }
+  .studio .metrics {
+    gap: 8px;
+  }
+  .studio .metrics b {
+    font-size: 24px;
+  }
+}
+@media (max-width: 570px) {
+  .studio .plans {
+    grid-template-columns: 1fr;
+  }
+  .studio .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .studio .gallery h3 {
+    font-size: 21px;
+  }
+  .studio .gallery .heart {
+    padding: 6px;
+  }
+}

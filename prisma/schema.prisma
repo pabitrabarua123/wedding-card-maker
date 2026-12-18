@@ -1,5 +1,3 @@
-// Prisma schema for Supabase PostgreSQL
-
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
@@ -11,17 +9,100 @@ generator client {
 }
 
 model User {
-  id            String   @id @default(cuid())
-  email         String   @unique
+  id            String       @id @default(cuid())
+  email         String       @unique
   emailVerified DateTime?
+  name          String?
+  image         String?
+  blocked       Boolean      @default(false)
+  favorites     String[]     @default([])
+  invitations   Invitation[]
+  orders        Purchase[]
 }
 
 model VerificationToken {
-  identifier    String
-  token         String   @unique
-  expires       DateTime
+  identifier String
+  token      String   @unique
+  expires    DateTime
 
   @@unique([identifier, token])
 }
 
+model Invitation {
+  id         String   @id @default(cuid())
+  ownerId    String
+  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title      String
+  templateId String
+  draft      Json
+  revision   Int      @default(1)
+  updatedAt  DateTime @updatedAt
+  slug       String?  @unique
+  published  Json?
+  views      Int      @default(0)
+  guests     Guest[]
 
+  @@index([ownerId, updatedAt])
+}
+
+model Guest {
+  id              String     @id @default(uuid())
+  invitationId    String
+  invitation      Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  name            String
+  contact         String     @default("")
+  events          String[]   @default([])
+  views           Int        @default(0)
+  attendance      String?
+  attendingEvents String[]   @default([])
+  size            Int        @default(1)
+  meal            String     @default("")
+  responded       DateTime?
+
+  @@index([invitationId])
+}
+
+model Design {
+  id       String  @id
+  name     String
+  category String
+  premium  Boolean
+  active   Boolean @default(true)
+  page     Json
+}
+
+model Category {
+  name   String  @id
+  active Boolean @default(true)
+}
+
+model Purchase {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  plan       Int
+  amount     Int
+  code       String?
+  status     String   @default("pending")
+  providerId String?  @unique
+  paymentId  String?  @unique
+  createdAt  DateTime @default(now())
+
+  @@index([userId, status])
+}
+
+model Coupon {
+  code    String  @id
+  percent Int
+  active  Boolean @default(true)
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  email     String
+  subject   String
+  message   String
+  closed    Boolean  @default(false)
+}

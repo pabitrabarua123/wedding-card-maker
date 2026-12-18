@@ -2,12 +2,13 @@
 
 import type React from "react"
 
+import {request,message} from "@/lib/client"
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { ArrowLeft, Mail, Phone, MapPin, Send } from "lucide-react"
+import { ArrowLeft, Send } from "lucide-react"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -17,11 +18,15 @@ export default function ContactPage() {
     message: "",
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status,setStatus]=useState("")
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
-    alert("Thank you for contacting us! We'll get back to you soon.")
+    setStatus("Sending…")
+    try{
+    await request("contact",formData)
+    setFormData({name:"",email:"",subject:"",message:""})
+    setStatus("Thanks! Your message is in our inbox.")
+    }catch(e){setStatus(message(e))}
   }
 
   return (
@@ -52,46 +57,8 @@ export default function ContactPage() {
       <section className="pb-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Contact Info */}
-            <div className="space-y-6">
-              <div className="bg-white rounded-2xl shadow-xl p-6">
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#8B4513] to-[#D4A574] rounded-full flex items-center justify-center">
-                    <Mail className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="font-semibold text-gray-900">Email</h3>
-                    <p className="text-gray-600">support@wedify.com</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl shadow-xl p-6">
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#8B4513] to-[#D4A574] rounded-full flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="font-semibold text-gray-900">Phone</h3>
-                    <p className="text-gray-600">+1 (555) 123-4567</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl shadow-xl p-6">
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#8B4513] to-[#D4A574] rounded-full flex items-center justify-center">
-                    <MapPin className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="font-semibold text-gray-900">Office</h3>
-                    <p className="text-gray-600">San Francisco, CA</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact Form */}
+            <div className="text-white p-4"><h2 className="text-2xl font-semibold mb-3">Wedify support</h2><p>Tell us which design or feature you need help with. Include your order reference for payment questions. Please keep personal guest links and payment details private.</p></div>
+ {/* Contact Form */}
             <div className="lg:col-span-2">
               <div className="bg-white rounded-2xl shadow-xl p-8">
                 <h2 className="text-3xl font-serif font-bold mb-6">Send us a Message</h2>
@@ -151,13 +118,13 @@ export default function ContactPage() {
                     />
                   </div>
                   <Button
-                    type="submit"
+                    disabled={status==="Sending…"} type="submit"
                     className="w-full bg-gradient-to-r from-[#8B4513] to-[#D4A574] hover:from-[#7A3A0F] hover:to-[#C4956A]"
                   >
                     <Send className="mr-2 h-4 w-4" />
                     Send Message
                   </Button>
-                </form>
+                <p role="status">{status}</p></form>
               </div>
             </div>
           </div>

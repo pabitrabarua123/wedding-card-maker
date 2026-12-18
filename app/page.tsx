@@ -18,7 +18,7 @@ import {
   Wand2,
   Send,
 } from "lucide-react"
-import { useSession, signOut } from "next-auth/react"
+import { useSession } from "next-auth/react"
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,7 +26,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#FFFAF5] to-[#FFF5F0]">
-      <div className="fixed top-6 right-6 z-50">
+      <div className="fixed top-6 right-6 z-50 flex gap-2 items-center"><Link className="rounded-full bg-white text-amber-900 text-sm px-4 py-2 shadow" href="/dashboard">{session?"Dashboard":"Sign in"}</Link>
         <Button
           onClick={() => setIsMenuOpen(true)}
           size="lg"
@@ -48,11 +48,7 @@ export default function Home() {
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </Button>
-        { session && (
-          <Button onClick={() => signOut()} className="ml-4 bg-red-500 hover:bg-red-600 text-white rounded-full px-4 py-2 shadow-lg hover:shadow-xl transition-all duration-300"> 
-            Sign Out
-          </Button>
-        ) }
+
       </div>
 
       {isMenuOpen && (
@@ -141,7 +137,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-5"></div>
+
 
         {/* Decorative background elements */}
         <div className="absolute top-20 left-10 w-32 h-32 bg-[#FFB6C1]/10 rounded-full blur-3xl"></div>
@@ -153,7 +149,7 @@ export default function Home() {
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-2 bg-[#FFB6C1]/20 px-4 py-2 rounded-full mb-6">
                 <Heart className="w-4 h-4 text-[#D4AF37]" />
-                <span className="text-sm font-medium text-[#8B4513]">Wedding Invitation Designer</span>
+                <span className="text-sm font-medium text-[#8B4513]">Invitations · Wedding websites · RSVP</span>
               </div>
 
               <h1 className="text-5xl md:text-6xl lg:text-6xl font-serif font-bold text-[#8B4513] mb-6 leading-tight">
@@ -164,8 +160,7 @@ export default function Home() {
               </h1>
 
               <p className="text-lg md:text-xl text-[#8B4513]/70 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Create stunning, personalized wedding invitations in minutes. Choose from exquisite templates, customize
-                every detail, and share your special moment with the world.
+                Design your invitation in two languages, share your wedding website and keep every guest’s reply in one place.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-8">
@@ -177,32 +172,22 @@ export default function Home() {
                     Start Designing Free
                   </Button>
                 </Link>
-                <Link href="/templates">
+                <Link href="/dashboard">
                   <Button
                     size="lg"
                     variant="outline"
                     className="border-2 border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 px-10 py-6 text-lg rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300"
                   >
-                    Browse Templates
+                    My Invitations
                   </Button>
                 </Link>
               </div>
 
-              {/* Trust indicators */}
-              <div className="flex flex-wrap gap-6 justify-center lg:justify-start items-center text-sm text-[#8B4513]/60">
-                <div className="flex items-center gap-2">
-                  <div className="flex">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
-                    ))}
-                  </div>
-                  <span className="font-medium">5.0 rating</span>
-                </div>
-                <div className="h-4 w-px bg-[#8B4513]/20"></div>
-                <span className="font-medium">10,000+ couples</span>
-                <div className="h-4 w-px bg-[#8B4513]/20"></div>
-                <span className="font-medium">No credit card required</span>
-              </div>
+              <div className="flex flex-wrap gap-4 justify-center lg:justify-start text-sm text-[#8B4513]">
+                 <Link href="/categories">Explore occasions →</Link>
+                 <Link href="/pricing">Compare plans →</Link>
+
+               </div>
             </div>
 
             {/* Right side - Logo & Visual */}
@@ -285,8 +270,8 @@ export default function Home() {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#FFB6C1]/20 text-[#D4AF37]">
                 <Share2 className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-serif font-semibold text-[#8B4513]">Share on WhatsApp</h3>
-              <p className="text-[#8B4513]/70 text-sm leading-relaxed">Instant sharing with family & friends</p>
+              <h3 className="text-xl font-serif font-semibold text-[#8B4513]">Wedding websites</h3>
+              <p className="text-[#8B4513]/70 text-sm leading-relaxed">Share schedules, maps and personal RSVP links on WhatsApp</p>
             </div>
           </div>
         </div>
@@ -530,7 +515,7 @@ export default function Home() {
               {
                 question: "Is Wedify completely free to use?",
                 answer:
-                  "Yes! You can create, customize, and download your wedding invitations completely free. No hidden charges or credit card required.",
+                  "Free designs include watermarked downloads. One-time paid plans unlock premium artwork, HD downloads and wedding websites.",
               },
               {
                 question: "Can I customize the templates?",
@@ -550,7 +535,7 @@ export default function Home() {
               {
                 question: "Can I save my work and edit it later?",
                 answer:
-                  "Yes, your designs are automatically saved in your browser. You can return anytime to continue editing your invitation from where you left off.",
+                  "Yes, your designs are automatically saved to your Wedify account. You can return anytime to continue editing your invitation from where you left off.",
               },
               {
                 question: "Is there a limit to how many invitations I can create?",
