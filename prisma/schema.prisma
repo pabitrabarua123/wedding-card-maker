@@ -9,15 +9,16 @@ generator client {
 }
 
 model User {
-  id            String       @id @default(cuid())
-  email         String       @unique
+  id            String          @id @default(cuid())
+  email         String          @unique
   emailVerified DateTime?
   name          String?
   image         String?
-  blocked       Boolean      @default(false)
-  favorites     String[]     @default([])
+  blocked       Boolean         @default(false)
+  favorites     String[]        @default([])
   invitations   Invitation[]
   orders        Purchase[]
+  generations   GenerationJob[]
 }
 
 model VerificationToken {
@@ -105,4 +106,49 @@ model Inquiry {
   subject   String
   message   String
   closed    Boolean  @default(false)
+}
+
+model GenerationJob {
+  id           String    @id @default(uuid())
+  ownerId      String
+  owner        User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  requestKey   String
+  freeRequest  Boolean   @default(false)
+  status       String    @default("queued")
+  input        Json?
+  settings     Json
+  result       Json?
+  error        String?
+  attempts     Int       @default(0)
+  leaseUntil   DateTime? @db.Timestamptz
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  invitationId String?   @unique
+  usage        AIUsage[]
+
+  @@unique([ownerId, requestKey])
+  @@index([status, createdAt])
+  @@index([ownerId, createdAt])
+}
+
+model AIUsage {
+  id           String         @id
+  jobId        String?
+  job          GenerationJob? @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  createdAt    DateTime       @default(now()) @db.Timestamptz
+  model        String
+  inputTokens  Int?
+  outputTokens Int?
+  microUsd     Int
+
+  @@index([createdAt])
+}
+
+model AISettings {
+  id                String @id
+  freeLifetimeLimit Int    @default(2)
+}
+
+model AIWorker {
+  id       String   @id
+  lastSeen DateTime @db.Timestamptz
 }

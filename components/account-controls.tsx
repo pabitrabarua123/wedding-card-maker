@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { signOut } from "next-auth/react"
 import { message, request } from "@/lib/client"
-import { plans } from "@/lib/studio"
+import { plans, paidDailyGenerations } from "@/lib/studio"
 import { Action } from "./studio-ui"
 export function Profile({ name, email }: { name: string; email: string }) {
   const [value, set] = useState(name)
@@ -29,7 +29,17 @@ export function Profile({ name, email }: { name: string; email: string }) {
   )
 }
 type Checkout = { paid: true } | { url: string }
-export function Pricing({ plan, email, cancelled }: { plan: number; email?: string; cancelled: boolean }) {
+export function Pricing({
+  plan,
+  email,
+  cancelled,
+  freeLimit,
+}: {
+  freeLimit: number
+  plan: number
+  email?: string
+  cancelled: boolean
+}) {
   const router = useRouter()
   const [code, setCode] = useState("")
   const [busy, setBusy] = useState(false)
@@ -77,6 +87,13 @@ export function Pricing({ plan, email, cancelled }: { plan: number; email?: stri
             {p.features.map((f) => (
               <p key={f}>✓ {f}</p>
             ))}
+            {i > 0 ? (
+              <p>✓ {paidDailyGenerations} AI generations per day</p>
+            ) : freeLimit > 0 ? (
+              <p>
+                ✓ {freeLimit} AI {freeLimit === 1 ? "generation" : "generations"} total
+              </p>
+            ) : null}
             {!i ? (
               <Link href="/templates" className="btn">
                 Choose a design

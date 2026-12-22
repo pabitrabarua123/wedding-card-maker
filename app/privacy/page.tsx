@@ -30,6 +30,7 @@ export default function PrivacyPage() {
               <li>Name and email address when you create an account</li>
               <li>Order details, payment references and status from Stripe</li>
               <li>Design preferences, draft invitations and uploaded photos</li>
+              <li>If you choose Create with AI, Wedify sends your description and template descriptions to OpenAI for text generation. The worker removes the raw description after processing. Unselected results expire after 24 hours. Usage records track generation costs.</li>
               <li>Guest names, contact details, event assignments, RSVP replies, party sizes and meal preferences</li>
               <li>Communications you send to us</li>
               <li>Invitation view counts, including views of personal links</li>

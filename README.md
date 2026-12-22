@@ -73,6 +73,94 @@ After successful checkout, the dashboard checks the signed-in user's order with 
 
 See [Stripe Checkout fulfillment](https://docs.stripe.com/checkout/fulfillment) and [webhook configuration](https://docs.stripe.com/webhooks).
 
+## AI invitation generator
+
+Sign in and open [Create with AI](http://localhost:3000/create-with-ai). Describe the event and choose the occasion, wording language, tone and artwork tradition. Review the names, date, time, venue and city across three previews. Edit the wording for each option independently, confirm the details and open one private draft in the editor. Publishing stays a separate action.
+
+### How the database connects Wedify and the AI worker
+
+PostgreSQL holds the queue that connects the web app to the Python worker. Follow the arrows from top to bottom to see when Wedify reads and writes each record.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant A as Wedify app
+    participant DB as PostgreSQL
+    participant W as Python worker
+    participant AI as OpenAI
+
+    U->>A: Submit description and preferences
+    A->>DB: Check plan, usage and available designs
+    DB-->>A: Return account, settings and catalog data
+    Note over A: Merge saved and built-in designs, then filter
+    A->>DB: Queue description and eligible template IDs with metadata
+    DB-->>A: Return GenerationJob ID
+
+    W->>DB: Claim a queued GenerationJob
+    DB-->>W: Return description, preferences and template metadata
+    W->>AI: Send text and eligible template IDs
+    AI-->>W: Return three IDs, styling and wording
+    W->>DB: Save validated choices and usage, clear input
+
+    A->>DB: Check job status for this user
+    DB-->>A: Return three choices when ready
+    Note over A: Match IDs to artwork and render previews
+    A-->>U: Show three editable previews
+    U->>A: Review details and select one design
+    A->>DB: Save private Invitation and clear job results
+    DB-->>A: Return Invitation ID
+    A-->>U: Open the saved draft in the editor
+```
+
+| PostgreSQL tables | What Wedify uses them for |
+| --- | --- |
+| `User`, `Purchase` | Identify the account and its plan. |
+| `Design`, `Category` | Store added or edited designs and category settings. Wedify merges these records with the [built-in catalog](lib/catalog.ts). |
+| `AISettings`, `GenerationJob` | Read the Free lifetime allowance and count previous requests. Each job holds the request, its status and the temporary suggestions. |
+| `AIWorker`, `AIUsage` | Track when the worker last checked in and estimate the cost of each attempt. |
+| `Invitation` | Keep the chosen template ID and editable draft after the user confirms a selection. |
+
+For example, if OpenAI suggests `mangalam-vivaah`, Wedify looks up that ID and loads the artwork itself. OpenAI receives the template description and ID. It has no database connection.
+
+The worker sends the description, preferences and eligible template metadata to OpenAI with [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs). The app supplies all artwork and renders the previews. There is no image model call or Pillow dependency. Artwork with permanent lettering keeps its colors and uses compatible text slots. Flexible frames support palette changes. Odia uses flexible frames and the existing Odia font. The artwork tradition defaults to neutral.
+
+### Worker setup
+
+1. Follow Local setup above. Apply `npx prisma migrate deploy` to the intended database before deploying the app. The migrations create the settings, job, usage and heartbeat tables used by the app and admin page.
+2. Create a dedicated PostgreSQL login named `wedify_ai` with its own password. Run [permissions.sql](ai-service/permissions.sql) once as the migration owner. Point the worker at the same database using that login and a Psycopg-compatible URL. Omit Prisma-specific query options. URL-encode credentials.
+3. Use Python 3.12 or 3.13. From the project root in PowerShell, create the environment and copy the example on first setup.
+
+```powershell
+python -m venv ai-service/.venv
+.\ai-service\.venv\Scripts\python.exe -m pip install -r ai-service/requirements.txt
+Copy-Item ai-service/example.env ai-service/.env
+```
+
+4. Set `AI_DATABASE_URL` and `OPENAI_API_KEY` in `ai-service/.env`. Keep the API key exclusive to the worker. Review the default text model and token rates in [example.env](ai-service/example.env) against the [model pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini). Update both rates if you change the model.
+5. Keep the worker running alongside Next.js in a separate terminal.
+
+```powershell
+.\ai-service\.venv\Scripts\python.exe ai-service/worker.py
+```
+
+Alternatively run the worker as a long-running Docker container with database access.
+
+```sh
+docker build -t wedify-ai ai-service
+docker run --rm --env-file ai-service/.env wedify-ai
+```
+
+Refresh Create with AI after starting the worker. The form disables generation if the heartbeat is stale. The template browser and editor work independently.
+
+### Limits and retention
+
+- Free accounts receive two generations in total by default. Each generation creates three previews. Change the lifetime allowance under **Administration → AI invitation generator**. Setting it to zero pauses new Free requests. Changes preserve previous use, including expired previews. Failed jobs release their slot. Free accounts can start up to five requests per minute.
+- Premium, Royal and Ultimate share a limit of five generations per account per UTC day. Switching paid plans does not reset the count. Upgrading leaves Free usage intact, and returning to Free restores only the unused portion of the lifetime allowance.
+- `AI_DAILY_USD` defaults to 5 across all workers. The worker reserves an estimated maximum before each attempt and reconciles it against token counts on success. Attempts without usable counts retain the reservation. Admin shows estimated usage. This local estimate depends on configured rates. Check actual billing separately.
+- Job leases last two minutes. Another worker can reclaim an abandoned job once. Jobs time out after ten minutes. The worker clears the input after processing. Preview access expires 24 hours after submission and the worker clears stale data on its next cleanup cycle. Selection clears the three suggestions and stores only the chosen draft. Usage records and job metadata remain.
+- The worker checks extracted details against literal text in the description. Users should verify which name, date and location belong to each field. Evaluate live results with representative examples and have a fluent reader review Odia wording before wider release.
+
 ## Checks
 
 ```sh
@@ -83,7 +171,17 @@ npm run build
 npm run test:browser
 ```
 
-The browser test uses installed Chrome or the CHROME_CHANNEL environment variable, a production build, local ports 3506 and 55088 and a disposable PGlite database. It applies both migrations, creates isolated signed test sessions and uses a test coupon. It exercises the Checkout redirect, dashboard return, signed webhooks and refunds against simulated Stripe API responses. It does not send email or charge a payment method. It writes desktop and mobile screenshots under .next. Verify real SMTP and test-mode checkout separately before launch.
+The browser test uses installed Chrome or the CHROME_CHANNEL environment variable, a production build, local ports 3506 and 55088 and a disposable PGlite database. It applies all migrations, creates isolated signed test sessions and uses a test coupon. It exercises the Checkout redirect, dashboard return, signed webhooks and refunds against simulated Stripe API responses. It does not send email or charge a payment method. It writes desktop and mobile screenshots under .next. Verify real SMTP and test-mode checkout separately before launch.
+
+To include the AI workflow after building the app, install the Python dependencies above and run these checks in PowerShell.
+
+```powershell
+.\ai-service\.venv\Scripts\python.exe -m unittest discover -s ai-service
+$env:TEST_AI = "1"
+npm run test:browser
+```
+
+The Python tests use simulated responses for 30 sample descriptions and malformed outputs. The browser suite runs the Python worker against a local mock OpenAI endpoint and the disposable database. No live key is required. Set `AI_TEST_PYTHON` if using a different Python executable.
 
 ## Operational limits
 

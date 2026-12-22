@@ -202,6 +202,11 @@ export async function POST(req: NextRequest) {
     }
     if (!user.admin) return fail("Administrator access required.", 403)
     switch (action) {
+      case "aiSettings": {
+        const freeLifetimeLimit = z.number().int().min(0).max(2147483647).parse(b.freeLifetimeLimit)
+        await prisma.aISettings.update({ where: { id: "global" }, data: { freeLifetimeLimit } })
+        break
+      }
       case "block": {
         const target = id.parse(b.id)
         if (target === ownerId) return fail("You cannot block yourself.")

@@ -1,0 +1,116 @@
+.footer {
+  background: #411824;
+  color: #f8e5dd;
+  font:
+    14px/1.65 "Inter Variable",
+    sans-serif;
+}
+.inner {
+  width: min(87%, 1240px);
+  margin: auto;
+}
+.links {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 0.8fr;
+  gap: 44px;
+  padding: 58px 0 46px;
+}
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+}
+.footer a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer .logo {
+  font:
+    600 39px/1 "Cormorant Garamond Variable",
+    serif;
+  letter-spacing: -0.055em;
+  color: #fffcf6;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo svg {
+  color: #e3b577;
+}
+.links p {
+  max-width: 262px;
+  margin-top: 12px;
+  color: #e7cbca;
+}
+.links h2 {
+  font:
+    600 11px/1.6 "Inter Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #e6b986;
+  margin-bottom: 6px;
+}
+.links nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.legal {
+  border-top: 1px solid #ffffff30;
+  padding: 22px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  font-size: 12px;
+  color: #e4c7c6;
+}
+.legal span {
+  margin-right: auto;
+}
+:global(.wedding) + .footer .links {
+  display: block;
+  padding: 24px 0;
+  text-align: center;
+}
+:global(.wedding) + .footer .links :is(p, nav) {
+  display: none;
+}
+@media (max-width: 825px) {
+  .links {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+  }
+  .links > div {
+    grid-column: 1/-1;
+  }
+  .links p {
+    max-width: none;
+  }
+}
+@media (max-width: 570px) {
+  .links {
+    padding: 36px 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+    font-size: 13px;
+  }
+  .links nav:last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+  }
+  .links nav:last-child h2 {
+    grid-column: 1/-1;
+  }
+  .legal span {
+    width: 100%;
+  }
+}
+@media print {
+  .footer {
+    display: none;
+  }
+}

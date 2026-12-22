@@ -7,6 +7,8 @@ import fs from "node:fs"
 import http from "node:http"
 import next from "next"
 import { encode } from "next-auth/jwt"
+import { testHome } from "./home-browser.mjs"
+import { testAI } from "./ai-browser.mjs"
 import { testStripe } from "./stripe-checkout.mjs"
 
 const url = "http://127.0.0.1:3506"
@@ -59,6 +61,7 @@ try {
   const shot = async (name) => {
     await page.screenshot({ path: ".next/" + name + ".png" })
   }
+  await testHome({ page, url })
   await page.goto(url + "/editor?template=nikah-royale")
   await expect(page).toHaveURL(/signin.*nikah-royale/)
   await signIn(page, "studio")
@@ -76,6 +79,7 @@ try {
   await expect
     .poll(() => page.locator("canvas").evaluate((c) => c.getContext("2d").getImageData(10, 10, 1, 1).data[3]))
     .toBe(255)
+  await expect(page.getByRole("contentinfo")).toHaveCount(1)
   await shot("editor")
   await expect(page.getByText(/Could not load artwork/)).toHaveCount(0)
   for (const format of ["png", "jpg", "pdf"]) {
@@ -116,6 +120,8 @@ try {
   expect(await publicResponse.text()).not.toContain("Sangeet")
   await visitor.goto(guestLink)
   await visitor.getByText("Open invitation").click()
+  await expect(visitor.getByRole("contentinfo")).toHaveCount(1)
+  await expect(visitor.getByRole("contentinfo").getByRole("navigation")).toHaveCount(0)
   await expect(visitor.getByRole("heading", { name: "Sangeet" })).toBeVisible()
   await visitor.getByLabel("Party size").fill("3")
   await visitor.getByText("Send RSVP").click()
@@ -186,6 +192,7 @@ try {
   await expect(page.getByRole("status")).toContainText("inbox")
   await page.goto(url + "/admin")
   await expect(page.getByText(/Open · Test question/)).toBeVisible()
+  if (process.env.TEST_AI === "1") await testAI({ page, visitor, db, url, signIn })
   expect(errors).toEqual([])
   console.log("Free account, billing restrictions and dashboard passed")
 } catch (error) {

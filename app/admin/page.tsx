@@ -2,12 +2,13 @@ import { catalog, requireAccount } from "@/lib/access"
 import { prisma } from "@/lib/prisma"
 import { plans } from "@/lib/studio"
 import { Shell, Action } from "@/components/studio-ui"
-import { AdminForms } from "@/components/admin-forms"
+import { freeLifetimeLimit } from "@/lib/ai-settings"
+import { AdminForms, AISettingsForm } from "@/components/admin-forms"
 import Link from "next/link"
 export const dynamic = "force-dynamic"
 export default async function Admin() {
   const admin = await requireAccount("/admin", true)
-  const [{ designs, groups }, users, orders, coupons, inbox, usage] = await Promise.all([
+  const [{ designs, groups }, users, orders, coupons, inbox, usage, ai, freeLimit] = await Promise.all([
     catalog(true),
     prisma.user.findMany({
       select: { email: true, id: true, blocked: true, _count: { select: { invitations: true } } },
@@ -19,6 +20,12 @@ export default async function Admin() {
     prisma.coupon.findMany(),
     prisma.inquiry.findMany({ orderBy: { createdAt: "desc" } }),
     prisma.invitation.aggregate({ _count: true, _sum: { views: true } }),
+    prisma.aIUsage.aggregate({
+      where: { createdAt: { gte: new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z") } },
+      _sum: { microUsd: true, inputTokens: true, outputTokens: true },
+      _count: true,
+    }),
+    freeLifetimeLimit(),
   ])
   return (
     <Shell admin plan={admin.plan}>
@@ -40,6 +47,12 @@ export default async function Admin() {
             </div>
           ))}
         </div>
+        <p className="notice">
+          AI usage today (UTC) · {ai._count} attempts · {ai._sum.inputTokens || 0} input tokens ·{" "}
+          {ai._sum.outputTokens || 0} output tokens · ${((ai._sum.microUsd || 0) / 1000000).toFixed(4)}{" "}
+          estimated including reservations
+        </p>
+        <AISettingsForm limit={freeLimit} />
         <section className="panel stack">
           <div className="row spread">
             <h2>Template library</h2>

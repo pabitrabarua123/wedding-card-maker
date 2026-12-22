@@ -1,0 +1,169 @@
+.studio .generate {
+  max-width: 1190px;
+  padding-top: 42px;
+  gap: 24px;
+}
+.generate .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-start,
+.ai-review {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+.ai-review {
+  align-items: stretch;
+}
+.generate .ai-start h1 {
+  font-size: clamp(42px, 4vw, 58px);
+}
+.studio .generate .example {
+  padding: 3px 7px;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.studio .generate textarea {
+  resize: vertical;
+  min-height: 126px;
+  line-height: 1.6;
+}
+.studio .generate small {
+  font-size: 12px;
+}
+.studio .generate .create-button {
+  padding: 14px;
+  font-size: 15px;
+}
+.ai-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.ai-fields label {
+  min-width: 0;
+}
+.ai-examples,
+.ai-wait {
+  text-align: center;
+  align-items: center;
+}
+.ai-examples {
+  background: radial-gradient(ellipse, #f0dbca 0%, #fbf7f2 70%);
+  padding: 40px 0;
+}
+.ai-examples p {
+  max-width: 350px;
+  margin: 10px auto;
+}
+.ai-fan {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.16;
+  margin-bottom: 12px;
+  pointer-events: none;
+}
+.ai-fan .artboard {
+  position: absolute;
+  top: 12%;
+  left: 7%;
+  width: 45%;
+  box-shadow: 0 12px 35px #46241b38;
+  transform: rotate(-11deg);
+  border-radius: 6px;
+}
+.ai-fan .artboard:nth-child(2) {
+  left: 47%;
+  transform: rotate(11deg);
+}
+.ai-fan .artboard:last-child {
+  width: 50%;
+  left: 25%;
+  top: 5%;
+  transform: rotate(-2deg);
+}
+.studio .ai-wait {
+  margin: 7vh auto;
+  padding: 56px 28px;
+  width: min(100%, 640px);
+}
+.ai-options {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.studio .ai-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  padding: 12px;
+  box-shadow: 0 5px 15px #60353109;
+}
+.ai-option .artboard {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+.studio .ai-option[aria-pressed="true"] {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 2px var(--wine);
+}
+@media (max-width: 850px) {
+  .ai-start,
+  .ai-review {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ai-examples {
+    max-width: 440px;
+    margin: auto;
+    width: 100%;
+  }
+  .ai-options {
+    gap: 10px;
+  }
+  .studio .ai-option {
+    padding: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  .studio .generate {
+    padding-top: 24px;
+    gap: 18px;
+  }
+  .ai-options {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 4px 13px;
+  }
+  .studio .ai-option {
+    flex: 0 0 76%;
+    scroll-snap-align: center;
+    padding: 10px;
+  }
+  .generate .tag {
+    font-size: 11px;
+  }
+  .studio .generate input,
+  .studio .generate select,
+  .studio .generate textarea {
+    font-size: 16px;
+  }
+  .ai-review .ai-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio .ai-fields select {
+    padding-inline: 5px;
+  }
+  .studio .generate h2 {
+    font-size: 27px;
+  }
+}

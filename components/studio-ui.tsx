@@ -24,6 +24,7 @@ export function Shell({
         </Link>
         <nav>
           <Link href="/templates">Templates</Link>
+          <Link href="/create-with-ai">Create with AI</Link>
           <Link href="/dashboard">Dashboard</Link>
           {admin && <Link href="/admin">Admin</Link>}
           <Link href="/pricing">

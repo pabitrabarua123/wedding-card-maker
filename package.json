@@ -6,7 +6,7 @@
     "build": "prisma generate && next build",
     "dev": "next dev",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/studio.test.ts",
+    "test": "tsx --test tests/studio.test.ts tests/ai.test.ts",
     "test:browser": "node tests/browser.mjs",
     "lint": "eslint .",
     "start": "next start"

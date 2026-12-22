@@ -22,6 +22,12 @@ export const plans = [
     features: ["Everything in Royal", "Animated invitation opening", "Personalized cards in bulk"],
   },
 ]
+export const paidDailyGenerations = 5
+
+export function isPaidPlan(plan: number) {
+  return plan > 0 && !!plans[plan]
+}
+
 export const categories = [
   "Hindu",
   "Muslim",

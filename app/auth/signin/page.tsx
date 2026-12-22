@@ -7,7 +7,7 @@ export default async function SignInPage({
   const { referrer_template, returnTo } = await searchParams
   const next = referrer_template
     ? "/editor?template=" + encodeURIComponent(referrer_template)
-    : ["/dashboard", "/pricing", "/admin"].includes(returnTo || "")
+    : ["/dashboard", "/pricing", "/admin", "/create-with-ai"].includes(returnTo || "")
       ? returnTo
       : "/dashboard"
   return <SignInForm callbackUrl={next!} />
